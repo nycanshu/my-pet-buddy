@@ -86,6 +86,39 @@
         }
     }
 
+    // ---- Two-pose sprites -------------------------------------------------
+    // A pet may ship a second animation at `pets/<id>-walk.png`, used only
+    // while parading; `pets/<id>.png` is the stay pose and is also what the
+    // popup picker shows. The presence of the -walk file is what marks a pet
+    // as animated, so there is no registry to keep in sync — drop the asset
+    // in and the pet upgrades itself. Probing mirrors popup.js: load and see.
+    const walkAssetProbes = new Map();
+
+    function hasWalkAsset(petId) {
+        if (!walkAssetProbes.has(petId)) {
+            walkAssetProbes.set(petId, new Promise((resolve) => {
+                const probe = new Image();
+                probe.onload = () => resolve(true);
+                probe.onerror = () => resolve(false);
+                probe.src = chrome.runtime.getURL(`pets/${petId}-walk.png`);
+            }));
+        }
+        return walkAssetProbes.get(petId);
+    }
+
+    // Paints the stay pose immediately so there is never an empty frame, then
+    // upgrades to the walk animation once we know the asset exists.
+    function applyPetPose(petEl, petImg, petId, motionMode) {
+        petImg.src = chrome.runtime.getURL(`pets/${petId}.png`);
+        hasWalkAsset(petId).then((animated) => {
+            if (!animated) return;            // legacy single-image pet, keep the CSS bob
+            petEl.classList.add('my-pet-animated');
+            if (motionMode === 'parade') {
+                petImg.src = chrome.runtime.getURL(`pets/${petId}-walk.png`);
+            }
+        });
+    }
+
     // Create individual pet element
     function createPet(petType, index, speed, selectedCat, motionMode) {
         const pet = document.createElement('div');
@@ -108,9 +141,15 @@
         if (petDef.type === 'png') {
             const petImg = petContent.querySelector('.pet-image');
             if (petImg) {
-                // Use the selected cat image with Chrome extension URL
-                petImg.src = chrome.runtime.getURL(`pets/${selectedCat}.png`);
+                applyPetPose(pet, petImg, selectedCat, motionMode);
             }
+        }
+
+        // Static right-hand placement faces the pet inward, back at the page.
+        // The flip lives on .pet-image-container, NOT on the pet element —
+        // hover sets `transform: scale(1.5) !important` there and would win.
+        if (motionMode === 'right') {
+            pet.classList.add('my-pet-face-left');
         }
         
         pet.appendChild(petContent);
@@ -287,6 +326,17 @@
                 75% { transform: rotate(15deg); }
             }
 
+            /* Animated (APNG) pets carry their own motion in their frames —
+               the CSS bob would double up and read as a stutter. */
+            .my-pet-animated .pet-image {
+                animation: none !important;
+            }
+
+            /* Mirror the sprite when parked on the right edge. */
+            .my-pet-face-left .pet-image-container {
+                transform: scaleX(-1);
+            }
+
             @keyframes my-pet-heart-float {
                 0%   { opacity: 0; transform: translate(-50%, 0) scale(0.4); }
                 15%  { opacity: 1; transform: translate(-50%, -20px) scale(1); }
@@ -413,7 +463,9 @@
             try {
                 const petType = this.id.replace('my-pet-', '');
                 const petDef = PetManager.getPet(petType);
-                if (petDef?.type === 'png') {
+                // Animated pets animate themselves — swapping in a CSS keyframe
+                // would fight their own frames.
+                if (petDef?.type === 'png' && !this.classList.contains('my-pet-animated')) {
                     const petImg = this.querySelector('.pet-image');
                     if (petImg) {
                         petImg.style.animation = 'pet-hover 0.5s ease-in-out infinite';
@@ -436,7 +488,7 @@
             try {
                 const petType = this.id.replace('my-pet-', '');
                 const petDef = PetManager.getPet(petType);
-                if (petDef?.type === 'png') {
+                if (petDef?.type === 'png' && !this.classList.contains('my-pet-animated')) {
                     const petImg = this.querySelector('.pet-image');
                     if (petImg) {
                         petImg.style.animation = 'pet-walk 0.8s ease-in-out infinite';
