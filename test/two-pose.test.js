@@ -13,7 +13,7 @@ const ROOT = path.join(__dirname, '..');
 
 function mkEl(tag) {
   const el = {
-    tagName: tag, _children: [], _html: '', id: '', className: '',
+    tagName: tag, _children: [], _html: '', id: '', className: '', dataset: {},
     style: { cssText: '', setProperty(k,v){ this[k]=v; } },
     classList: {
       _s: new Set(),
@@ -69,20 +69,22 @@ global.chrome = {
   runtime: { getURL: (p) => 'chrome-extension://test/' + p },
   storage: { sync: { get: (keys, cb) => setImmediate(() => cb(STATE)), set(){} }, onChanged: { addListener(){} } }
 };
-// Image probe resolves against the real filesystem
+// Image probe resolves against the real filesystem. HIDDEN simulates a missing
+// sprite, so the static-pet path stays covered once every real pet is animated.
+let HIDDEN = new Set();
 global.Image = class {
   set src(u){
     const rel = u.replace('chrome-extension://test/','');
-    const ok = fs.existsSync(path.join(ROOT, rel));
+    const ok = !HIDDEN.has(rel) && fs.existsSync(path.join(ROOT, rel));
     process.nextTick(() => ok ? this.onload && this.onload() : this.onerror && this.onerror());
   }
 };
 
-function run(label, state, expect) {
+function run(label, state, expect, hidden = []) {
   // fresh module state each run
   for (const k of Object.keys(require.cache)) delete require.cache[k];
   body._children = []; global.window = {};
-  STATE = state;
+  STATE = state; HIDDEN = new Set(hidden);
   const petsSrc = fs.readFileSync(path.join(ROOT,'pets.js'),'utf8');
   const contentSrc = fs.readFileSync(path.join(ROOT,'content.js'),'utf8');
   eval(petsSrc + '\nglobal.PetManager = PetManager;\n');
@@ -101,7 +103,9 @@ function run(label, state, expect) {
     console.log(`${pass?'PASS':'FAIL'}  ${label}`);
     if (!pass) console.log(`        expected ${JSON.stringify(expect)}\n        got      ${JSON.stringify(got)}`);
     res(pass);
-  }));
+  // Settle after storage (setImmediate) and the walk probe (nextTick): a bare
+  // setTimeout can fire before setImmediate in Node and catch the stay pose.
+  }, 20));
 }
 
 (async () => {
@@ -116,12 +120,47 @@ function run(label, state, expect) {
   results.push(await run('dog + dog-8 + right   -> stay asset, animated, FLIPPED',
     {...base,'my-pet-selected-cat':'dog-8','my-pet-motion-mode':'right'},
     {rendered:true, src:'pets/dog-8.png', animated:true, flipped:true}));
-  results.push(await run('dog + dog-1 + parade  -> static pet, NOT animated (keeps CSS bob)',
+  results.push(await run('pet without -walk.png -> static pet, NOT animated (keeps CSS bob)',
+    {...base,'my-pet-selected-cat':'dog-2','my-pet-motion-mode':'parade'},
+    {rendered:true, src:'pets/dog-2.png', animated:false, flipped:false},
+    ['pets/dog-2-walk.png']));
+  results.push(await run('dog + dog-1 + parade  -> walk asset (sleeping pet wakes to trot)',
     {...base,'my-pet-selected-cat':'dog-1','my-pet-motion-mode':'parade'},
-    {rendered:true, src:'pets/dog-1.png', animated:false, flipped:false}));
+    {rendered:true, src:'pets/dog-1-walk.png', animated:true, flipped:false}));
+  results.push(await run('dog + dog-1 + right   -> sleeping stay pose, FLIPPED',
+    {...base,'my-pet-selected-cat':'dog-1','my-pet-motion-mode':'right'},
+    {rendered:true, src:'pets/dog-1.png', animated:true, flipped:true}));
   results.push(await run('hamster type renders  -> previously undefined, must not bail',
     {...base,'my-pet-selections':['hamster'],'my-pet-selected-cat':'hamster-2','my-pet-motion-mode':'left'},
-    {rendered:true, src:'pets/hamster-2.png', animated:false, flipped:false}));
+    {rendered:true, src:'pets/hamster-2.png', flipped:false}));
+  // Every pet in the picker ships both poses: walk while parading.
+  for (const type of ['cat','dog','bird','rabbit','hamster']) {
+    for (let i = 1; i <= 6; i++) {
+      const id = `${type}-${i}`;
+      results.push(await run(`${id.padEnd(10)} + parade -> walk asset`,
+        {...base,'my-pet-selections':[type],'my-pet-selected-cat':id,'my-pet-motion-mode':'parade'},
+        {rendered:true, src:`pets/${id}-walk.png`, animated:true}));
+    }
+  }
+  // The stay pose is set without a probe, so a missing file would only show as
+  // a broken image on the page. Check every pet ships one, and that it animates.
+  for (const type of ['cat','dog','bird','rabbit','hamster']) {
+    for (let i = 1; i <= 6; i++) {
+      const file = path.join(ROOT, 'pets', `${type}-${i}.png`);
+      const buf = fs.existsSync(file) ? fs.readFileSync(file) : null;
+      const pass = !!buf && buf.includes('acTL');      // APNG animation control chunk
+      console.log(`${pass?'PASS':'FAIL'}  ${`${type}-${i}`.padEnd(10)} stay     -> pets/${type}-${i}.png exists and is animated`);
+      results.push(pass);
+    }
+  }
+  // Parade pace follows the gait each pet was drawn with.
+  const { PetManager: PM, GAIT_PACE } = require(path.join(ROOT, 'pets.js'));
+  for (const [id, gait] of [['cat-1','walk'],['cat-5','waddle'],['dog-8','walk'],['bird-2','fly'],
+                            ['bird-5','glide'],['rabbit-5','hop'],['hamster-3','walk'],['hamster-4','waddle']]) {
+    const pass = PM.getPace(id) === GAIT_PACE[gait];
+    console.log(`${pass?'PASS':'FAIL'}  ${id.padEnd(10)} pace     -> ${gait} (${GAIT_PACE[gait]} widths/s)`);
+    results.push(pass);
+  }
   console.log(`\n${results.filter(Boolean).length}/${results.length} passed`);
   process.exit(results.every(Boolean) ? 0 : 1);
 })();
