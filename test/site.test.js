@@ -42,5 +42,51 @@ if (fs.existsSync(homeJs)) {
   check(off.length === 0, `home.js pace matches pets.js for all 30 pets${off.length ? ' — ' + off.join(', ') : ''}`);
 }
 
+// 4. every page is in sync: sitemap, canonical, social tags, analytics, navbar
+const SITE = 'https://nycanshu.github.io/my-pet-buddy/';
+const read = (f) => fs.readFileSync(path.join(DOCS, f), 'utf8');
+const pages = fs.readdirSync(DOCS).filter(f => f.endsWith('.html') && f !== '404.html' && !/^google[0-9a-f]+\.html$/.test(f));
+const sitemap = read('sitemap.xml');
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const urlOf = (f) => SITE + (f === 'index.html' ? '' : f);
+check(pages.every(f => locs.includes(urlOf(f))) && locs.length === pages.length,
+  `sitemap lists exactly the ${pages.length} pages (${pages.join(', ')})`);
+check(/^Sitemap: https:\/\/nycanshu\.github\.io\/my-pet-buddy\/sitemap\.xml$/m.test(read('robots.txt')), 'robots.txt points at the sitemap');
+for (const f of pages) {
+  const h = read(f), url = urlOf(f);
+  const meta = (attr, key) => (h.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`)) || [])[1];
+  const problems = [];
+  if (!/<title>[^<]+<\/title>/.test(h)) problems.push('title');
+  if (!meta('name', 'description')) problems.push('description');
+  if (!h.includes(`<link rel="canonical" href="${url}">`)) problems.push('canonical');
+  if (meta('property', 'og:url') !== url) problems.push('og:url');
+  if (meta('property', 'og:image') !== SITE + 'og-image.png') problems.push('og:image');
+  for (const k of ['og:title', 'og:description', 'og:site_name']) if (!meta('property', k)) problems.push(k);
+  for (const k of ['twitter:card', 'twitter:title', 'twitter:image']) if (!meta('name', k)) problems.push(k);
+  if (!h.includes('G-56LY3LNFKC')) problems.push('analytics');
+  if (!h.includes('href="site.css"')) problems.push('site.css');
+  for (const link of ['href="./"', 'href="changelog.html"', 'href="privacy-policy.html"', 'github.com/nycanshu/my-pet-buddy"'])
+    if (!h.slice(h.indexOf('class="nav-links"'), h.indexOf('</nav>')).includes(link)) problems.push('nav ' + link);
+  check(problems.length === 0, `${f}: head + navbar in sync${problems.length ? ' — missing ' + problems.join(', ') : ''}`);
+}
+const nf = read('404.html');
+check(/name="robots" content="noindex"/.test(nf) && !/(href|src)="(?!\/my-pet-buddy\/|https?:|#)/.test(nf), '404.html: noindex, absolute links only');
+
+// 5. nothing internal gets published, and every local link resolves
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+const published = walk(DOCS).filter(f => !f.includes(`${path.sep}superpowers${path.sep}`));   // superpowers/ is gitignored
+const internal = published.filter(f => /\.(md)$|\.DS_Store$/.test(f)).map(f => path.relative(DOCS, f));
+check(internal.length === 0, `no internal files published${internal.length ? ' — ' + internal.join(', ') : ''}`);
+const broken = [];
+for (const f of [...pages, '404.html']) {
+  for (const m of read(f).matchAll(/(?:href|src)="([^"#?]+)"/g)) {
+    const ref = m[1];
+    if (/^(https?:|mailto:)/.test(ref)) continue;
+    const local = ref.replace(/^\/my-pet-buddy\//, '').replace(/^\.\/?$/, 'index.html').replace(/^\.\//, '') || 'index.html';
+    if (!fs.existsSync(path.join(DOCS, local))) broken.push(`${f}: ${ref}`);
+  }
+}
+check(broken.length === 0, `every local link and image resolves${broken.length ? ' — ' + broken.join(', ') : ''}`);
+
 console.log(`\n${results.filter(Boolean).length}/${results.length} passed`);
 process.exit(results.every(Boolean) ? 0 : 1);
