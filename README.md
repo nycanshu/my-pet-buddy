@@ -122,6 +122,16 @@ Want your pet to walk across your **whole screen**, over every app — not just 
 ### 📋 Contribution Guidelines
 see our [CONTRIBUTING.md](CONTRIBUTING.md) file.
 
+## 🔏 Code signing policy
+
+The Windows desktop build is submitted for free code signing provided by SignPath.io, certificate by SignPath Foundation. Signing is performed by SignPath only on binaries produced by the automated GitHub Actions release workflow from this public repository, and each release's signing request is manually approved by the maintainer before publication.
+
+- **Committers and reviewers:** [nycanshu](https://github.com/nycanshu) (repository owner/maintainer)
+- **Approvers:** [nycanshu](https://github.com/nycanshu) — every signing request is approved by the repository owner
+- **Privacy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. See the [privacy policy](https://nycanshu.github.io/my-pet-buddy/privacy-policy.html). It checks GitHub Releases for updates only in packaged builds.
+
+> Note: while the SignPath Foundation application is under review, Windows installers remain unsigned and Windows may show a one-time "More info → Run anyway" SmartScreen prompt (see [INSTALL-WINDOWS.md](INSTALL-WINDOWS.md)). macOS builds remain unsigned until an Apple Developer ID is available.
+
 ## 📄 License
 
 This project is open source and available under the MIT License.
