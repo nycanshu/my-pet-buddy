@@ -9,9 +9,11 @@
       -webkit-user-select: none; user-select: none;
     }
     #stage { position: fixed; inset: 0; }
+    /* 90×90 holds the place until the sprite loads; PetWalker._fit() then gives
+       the pet the sprite's own size, so its bottom edge is the ground line. */
     #pet {
       position: absolute; bottom: 0; left: 0;
-      width: 90px; height: 90px; object-fit: contain;
+      width: 90px; height: 90px; object-fit: contain; object-position: 50% 100%;
       will-change: transform;
       transform: translateZ(0); /* promote to its own compositor layer */
     }
@@ -35,8 +37,10 @@
     .pb-bubble.theme-dark { background: #2c3e50; color: #f8f9fa; border-color: #3a4a5e; }
   </style>
 
-  <script src="pets.js"></script>
+  <!-- The extension's pets.js, copied in by scripts/copy-assets.js: one gait table for both apps -->
+  <script src="../assets/pets.js"></script>
   <script src="../src/walker/pacing.js"></script>
+  <script src="../src/walker/sprite.js"></script>
   <script src="PetWalker.js"></script>
   <script>
     async function boot() {

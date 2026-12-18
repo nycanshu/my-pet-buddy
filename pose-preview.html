@@ -1,0 +1,50 @@
+<!-- Dev-only sanity check for the two-pose system. Open directly in a browser.
+     Mirrors the exact rules content.js injects. Safe to delete. -->
+<meta charset="utf-8"><title>Two-pose preview</title>
+<style>
+  body{font:14px system-ui;background:#f4f1e9;color:#1c1a16;margin:0;padding:28px}
+  h1{font-size:19px;margin:0 0 4px}
+  p.sub{margin:0 0 22px;color:#736b5e}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .card{background:#fffdf7;border:1px solid #ddd5c4;border-radius:4px;padding:14px;width:210px}
+  .card h2{font-size:13px;margin:0 0 2px}
+  .card code{font-size:11px;color:#a86f14}
+  .stage{height:130px;display:flex;align-items:flex-end;justify-content:center;
+         margin-top:10px;border-top:1px dashed #ddd5c4;padding-top:10px}
+  /* --- the two rules content.js injects --- */
+  .my-pet-animated .pet-image{animation:none !important}
+  .my-pet-face-left .pet-image-container{transform:scaleX(-1)}
+  /* --- baseline app styling --- */
+  .pet-image{width:60px;height:60px;object-fit:contain;
+             animation:pet-walk .8s ease-in-out infinite}
+  @keyframes pet-walk{0%,100%{transform:translateY(0)}25%{transform:translateY(-3px)}
+                      50%{transform:translateY(0)}75%{transform:translateY(-1px)}}
+  .big .pet-image{width:140px;height:140px}
+</style>
+<h1>Two-pose preview — dog-8</h1>
+<p class="sub">Each card renders the same markup the extension builds. 60px is the real in-page size.</p>
+<div class="row">
+  <div class="card"><h2>Parade</h2><code>dog-8-walk.png</code>
+    <div class="stage my-pet-animated"><div class="pet-image-container">
+      <img class="pet-image" src="pets/dog-8-walk.png" alt="walking"></div></div></div>
+
+  <div class="card"><h2>Stay — left</h2><code>dog-8.png</code>
+    <div class="stage my-pet-animated"><div class="pet-image-container">
+      <img class="pet-image" src="pets/dog-8.png" alt="sitting"></div></div></div>
+
+  <div class="card"><h2>Stay — right (flipped)</h2><code>dog-8.png + scaleX(-1)</code>
+    <div class="stage my-pet-animated my-pet-face-left"><div class="pet-image-container">
+      <img class="pet-image" src="pets/dog-8.png" alt="sitting mirrored"></div></div></div>
+
+  <div class="card"><h2>Legacy static pet</h2><code>dog-1.png + CSS bob</code>
+    <div class="stage"><div class="pet-image-container">
+      <img class="pet-image" src="pets/dog-1.png" alt="static"></div></div></div>
+</div>
+<div class="row big" style="margin-top:22px">
+  <div class="card" style="width:auto"><h2>Parade @140px</h2>
+    <div class="stage my-pet-animated" style="height:180px"><div class="pet-image-container">
+      <img class="pet-image" src="pets/dog-8-walk.png" alt="walking large"></div></div></div>
+  <div class="card" style="width:auto"><h2>Stay @140px</h2>
+    <div class="stage my-pet-animated" style="height:180px"><div class="pet-image-container">
+      <img class="pet-image" src="pets/dog-8.png" alt="sitting large"></div></div></div>
+</div>

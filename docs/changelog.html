@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changelog – My Pet Buddy</title>
+    <meta name="description" content="Every My Pet Buddy release: the browser pet extension for Chrome and Edge, and the desktop pet app for Mac and Windows.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nycanshu.github.io/my-pet-buddy/changelog.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nycanshu.github.io/my-pet-buddy/changelog.html">
+    <meta property="og:title" content="Changelog – My Pet Buddy">
+    <meta property="og:description" content="Every My Pet Buddy release, for the browser extension and the desktop app.">
+    <meta property="og:image" content="https://nycanshu.github.io/my-pet-buddy/logo.png">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-56LY3LNFKC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-56LY3LNFKC');
+    </script>
+    <link rel="icon" href="logo.png">
+    <!-- Apply the saved or OS theme before first paint -->
+    <script>
+        try {
+            var t = localStorage.getItem('mpb-theme');
+            if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+    <header class="nav">
+        <div class="container">
+            <a class="brand" href="./"><img src="logo.png" alt="">My Pet Buddy</a>
+            <nav class="nav-links" aria-label="Main">
+                <a href="./" class="hide-sm">Home</a>
+                <a href="changelog.html" aria-current="page">Changelog</a>
+                <a href="https://github.com/nycanshu/my-pet-buddy" target="_blank" rel="noopener" class="hide-sm">GitHub</a>
+                <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section style="padding-top:56px">
+            <div class="container">
+                <h2 style="font-size:2.2rem">Changelog</h2>
+                <p class="sub">The browser extension and the desktop app ship separately, each with its own version number.</p>
+                <div class="chips filters" id="filters">
+                    <button data-show="all" aria-pressed="true">All</button>
+                    <button data-show="extension" aria-pressed="false">Browser extension</button>
+                    <button data-show="desktop" aria-pressed="false">Desktop app</button>
+                </div>
+
+                <ol class="releases">
+                    <li class="release" data-product="extension">
+                        <div class="when"><code>v1.2</code>December 2026</div>
+                        <div>
+                            <span class="tag latest">Browser extension &middot; latest</span>
+                            <h3>Every pet is animated</h3>
+                            <ul>
+                                <li><b>Walk, hop and fly.</b> Cats and dogs walk, rabbits hop, birds flap their wings and the swan glides across the page.</li>
+                                <li><b>Idle animations.</b> Parked at the left or right edge, your pet blinks, flicks its ears and swishes its tail.</li>
+                                <li><b>Natural pace.</b> Each pet moves exactly as far as its feet push, so it never slides.</li>
+                                <li><b>True shapes.</b> Pets keep their own proportions and stand on the bottom edge, from tall sitting cats to long sleepy bunnies.</li>
+                                <li><b>Smoother hover.</b> Your pet grows from its feet when you hover over it, and pauses its walk.</li>
+                                <li><b>Reduce motion.</b> With the system setting on, your pet stays put instead of walking across the page.</li>
+                                <li><b>Lighter.</b> Only your chosen pet's animations are loaded.</li>
+                            </ul>
+                            <figure aria-hidden="true">
+                                <img src="pets/dog-2-walk.png" alt=""><img src="pets/rabbit-3-walk.png" alt=""><img src="pets/bird-1-walk.png" alt=""><img src="pets/hamster-4-walk.png" alt="">
+                            </figure>
+                        </div>
+                    </li>
+                    <li class="release" data-product="desktop">
+                        <div class="when"><code>1.1.0</code>Coming soon</div>
+                        <div>
+                            <span class="tag">Desktop app</span>
+                            <h3>Animated pets on your desktop</h3>
+                            <ul>
+                                <li>The same animated pets on Mac and Windows: they walk, waddle, hop, fly or glide over every app, and idle when parked at an edge.</li>
+                                <li>Pets keep their own shape and stand on the bottom of the screen.</li>
+                                <li>Each pet walks at its own pace, so its feet stay planted.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="release" data-product="desktop">
+                        <div class="when"><code>1.0.5</code>July 2026</div>
+                        <div>
+                            <span class="tag">Desktop app</span>
+                            <h3>Fullscreen fix on macOS</h3>
+                            <ul>
+                                <li>Clicking the menu-bar icon while in a fullscreen app no longer switches you back to the desktop Space before opening the popover.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="release" data-product="desktop">
+                        <div class="when"><code>1.0.4</code>July 2026</div>
+                        <div>
+                            <span class="tag">Desktop app</span>
+                            <h3>The desktop app</h3>
+                            <ul>
+                                <li><b>A pet on your whole screen</b>, walking over every app on macOS and Windows.</li>
+                                <li>Controls in the menu bar (Mac) or system tray (Windows); the icon is your selected pet.</li>
+                                <li>Pet position and motion modes that match the browser extension.</li>
+                                <li>Click-to-pet hearts, motivational messages, light and dark theme, launch at login.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="release" data-product="extension">
+                        <div class="when"><code>v1.1</code>April 2026</div>
+                        <div>
+                            <span class="tag">Browser extension</span>
+                            <h3>More interactive</h3>
+                            <ul>
+                                <li><b>Click to pet.</b> Tap your buddy to send hearts floating up.</li>
+                                <li><b>Motivational quotes.</b> Now and then your pet shares a kind word in a thought bubble.</li>
+                                <li><b>Dark mode.</b> Follows your system theme, or toggle it in the popup.</li>
+                                <li><b>Motion modes.</b> Parade, or park your pet on the left or right.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="release" data-product="extension">
+                        <div class="when"><code>v1.0</code>September 2025</div>
+                        <div>
+                            <span class="tag">Browser extension</span>
+                            <h3>My Pet Buddy arrives</h3>
+                            <ul>
+                                <li>Cats, dogs, birds, rabbits and hamsters parade along the bottom of your browser.</li>
+                                <li>Pick your pet and its height from the toolbar popup.</li>
+                            </ul>
+                            <figure aria-hidden="true"><img src="images/cat-1.png" alt=""></figure>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <span>&copy; 2026 My Pet Buddy &middot; made by <a href="https://github.com/nycanshu" target="_blank" rel="noopener">nycanshu</a></span>
+            <nav aria-label="Footer">
+                <a href="./">Home</a>
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="https://github.com/nycanshu/my-pet-buddy/issues" target="_blank" rel="noopener">Support</a>
+                <a href="https://github.com/nycanshu/my-pet-buddy" target="_blank" rel="noopener">GitHub</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="site.js"></script>
+    <script>
+        document.querySelectorAll('#filters button').forEach(function (b) {
+            b.addEventListener('click', function () {
+                document.querySelectorAll('#filters button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+                document.querySelectorAll('.release').forEach(function (r) {
+                    r.hidden = b.dataset.show !== 'all' && r.dataset.product !== b.dataset.show;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

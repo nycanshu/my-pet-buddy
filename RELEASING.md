@@ -79,6 +79,8 @@ get it. Promote to stable by releasing `v1.1.0`.
 ## 🧩 Browser extension release — step by step
 
 1. Bump `"version"` in `manifest.json` (e.g. `1.1` → `1.2`).
+   If the pet art changed, also refresh the website's copy (GitHub Pages only serves
+   `docs/`): `cp pets/*.png docs/pets/`. `node test/site.test.js` fails until you do.
 2. Update the extension's "What's New" copy if applicable.
 3. Zip the extension files (everything the manifest references) and upload to the
    **Chrome Web Store** and **Edge Add-ons** dashboards. They review it (hours–days).
