@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found – My Pet Buddy</title>
+    <meta name="robots" content="noindex">
+    <!-- GitHub Pages serves this at any missing path, so every link is absolute. -->
+    <link rel="icon" href="/my-pet-buddy/logo.png">
+    <script>
+        try {
+            var t = localStorage.getItem('mpb-theme');
+            if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/my-pet-buddy/site.css">
+</head>
+<body>
+    <header class="nav">
+        <div class="container">
+            <a class="brand" href="/my-pet-buddy/"><img src="/my-pet-buddy/logo.png" alt="">My Pet Buddy</a>
+            <nav class="nav-links" aria-label="Main">
+                <a href="/my-pet-buddy/" class="hide-sm">Home</a>
+                <a href="/my-pet-buddy/changelog.html">Changelog</a>
+                <a href="/my-pet-buddy/privacy-policy.html">Privacy</a>
+                <a href="https://github.com/nycanshu/my-pet-buddy" target="_blank" rel="noopener" class="hide-sm">GitHub</a>
+                <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="not-found">
+            <div class="container">
+                <img src="/my-pet-buddy/pets/dog-1.png" alt="A puppy asleep">
+                <h1>This page wandered off.</h1>
+                <p class="sub">The link may be old or mistyped. Your buddy is waiting on the home page.</p>
+                <a class="btn primary" href="/my-pet-buddy/">Go to the home page</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <span>&copy; 2026 My Pet Buddy &middot; made by <a href="https://github.com/nycanshu" target="_blank" rel="noopener">nycanshu</a></span>
+            <nav aria-label="Footer">
+                <a href="/my-pet-buddy/changelog.html">Changelog</a>
+                <a href="/my-pet-buddy/privacy-policy.html">Privacy</a>
+                <a href="https://github.com/nycanshu/my-pet-buddy/issues" target="_blank" rel="noopener">Support</a>
+                <a href="https://github.com/nycanshu/my-pet-buddy" target="_blank" rel="noopener">GitHub</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="/my-pet-buddy/site.js"></script>
+</body>
+</html>

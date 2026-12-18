@@ -26,13 +26,15 @@ a { color: var(--accent); }
 /* nav */
 .nav { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
 .nav .container { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
 .brand img { width: 30px; height: 30px; }
 .nav-links { display: flex; align-items: center; gap: 22px; font-size: .92rem; }
 .nav-links a { color: var(--muted); text-decoration: none; }
 .nav-links a:hover, .nav-links a[aria-current=page] { color: var(--ink); }
-.theme-toggle { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px;
-  padding: 5px 12px; font: inherit; font-size: .82rem; cursor: pointer; }
+.theme-toggle { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  border-radius: 999px; padding: 5px 12px; font: inherit; font-size: .82rem; cursor: pointer; flex-shrink: 0; }
+.theme-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nav-links a { white-space: nowrap; }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; border-radius: 10px; padding: 11px 20px; font-weight: 600; font-size: .95rem;
@@ -168,6 +170,31 @@ h2 { font-size: 1.75rem; margin: 0 0 6px; }
 .release figure img { height: 64px; }
 .filters { display: flex; gap: 6px; margin: 0 0 8px; }
 
+/* text pages (privacy policy) */
+/* One column for title, summary and text; the contents list sits beside it, level with the title. */
+.doc { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding-top: 56px; }
+.doc-head { margin-bottom: 28px; }
+.doc-head h1 { font-size: 2.2rem; margin: 0 0 4px; line-height: 1.15; }
+.doc-head .updated { margin: 0 0 20px; color: var(--muted); }
+.doc .summary { margin: 0; background: var(--accent-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; color: var(--ink); }
+.toc { position: sticky; top: 84px; align-self: start; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; font-size: .88rem;
+  border-left: 2px solid var(--line); padding-left: 14px; }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--ink); }
+.doc article { max-width: 72ch; }
+.doc article h2 { font-size: 1.3rem; margin: 36px 0 8px; scroll-margin-top: 80px; }
+.doc article p, .doc article li { color: var(--muted); }
+.doc article b, .doc article code { color: var(--ink); }
+.doc article code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background: var(--soft); padding: 1px 5px; border-radius: 5px; }
+.doc article ul { padding-left: 20px; }
+.doc article li { margin-bottom: 6px; }
+
+/* 404 */
+.not-found { padding: 96px 0 24px; text-align: center; }
+.not-found img { height: 96px; display: block; margin: 0 auto 24px; }
+.not-found h1 { font-size: 2.2rem; margin: 0 0 8px; }
+.not-found .sub { margin: 0 auto 28px; max-width: 44ch; }
+
 /* footer */
 .footer { margin-top: 88px; border-top: 1px solid var(--line); background: var(--card); }
 .footer .container { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 26px;
@@ -181,12 +208,25 @@ h2 { font-size: 1.75rem; margin: 0 0 6px; }
   .get { grid-template-columns: 1fr 1fr; }
   .evo { grid-template-columns: 1fr; }
   .evo .arrow { transform: rotate(90deg); justify-self: center; }
+  .doc { grid-template-columns: 1fr; gap: 0; }
+  .toc { display: none; }
 }
 @media (max-width: 560px) {
   .nav-links a.hide-sm { display: none; }
+  .nav .container { padding: 0 16px; gap: 12px; }
+  .nav-links { gap: 14px; font-size: .86rem; }
+  .brand img { width: 26px; height: 26px; }
+  .theme-toggle { padding: 6px; }
+  .theme-toggle .theme-word { display: none; }
   .panel, .get { grid-template-columns: 1fr; }
   .release { grid-template-columns: 1fr; gap: 6px; }
   section { padding-top: 56px; }
+}
+@media (max-width: 359px) {
+  .nav .container { padding: 0 12px; gap: 8px; }
+  .nav-links { gap: 10px; font-size: .8rem; }
+  .brand { gap: 6px; font-size: .9rem; }
+  .brand img { width: 22px; height: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

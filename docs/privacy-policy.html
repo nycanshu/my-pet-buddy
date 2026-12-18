@@ -3,560 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - My Pet Buddy</title>
-    <meta name="description" content="Privacy Policy for My Pet Buddy - Virtual Pet Companion Extension. Learn how we protect your privacy and data.">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <title>Privacy Policy – My Pet Buddy</title>
+    <meta name="description" content="Privacy Policy for My Pet Buddy, the virtual pet browser extension and desktop app. Your pet settings stay with you; we collect no personal data.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nycanshu.github.io/my-pet-buddy/privacy-policy.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nycanshu.github.io/my-pet-buddy/privacy-policy.html">
+    <meta property="og:title" content="Privacy Policy – My Pet Buddy">
+    <meta property="og:description" content="My Pet Buddy collects no personal data. Here is exactly what it stores and where.">
+    <meta property="og:image" content="https://nycanshu.github.io/my-pet-buddy/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="My Pet Buddy: a dog, cat, rabbit, hamster and bird walking along the bottom of the screen">
+    <meta property="og:site_name" content="My Pet Buddy">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy Policy – My Pet Buddy">
+    <meta name="twitter:description" content="My Pet Buddy collects no personal data. Here is exactly what it stores and where.">
+    <meta name="twitter:image" content="https://nycanshu.github.io/my-pet-buddy/og-image.png">
+    <!-- Google Analytics (this website only, not the extension or desktop app) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-56LY3LNFKC"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'GA_MEASUREMENT_ID');
+        gtag('config', 'G-56LY3LNFKC');
     </script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Smooth scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.5);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        .header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px);
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            transform: translateY(0);
-        }
-
-        .header.scrolled {
-            background: rgba(255, 255, 255, 0.98);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #667eea;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .logo img {
-            height: 32px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #667eea;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 120px 0 80px;
-            text-align: center;
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
-            opacity: 0.3;
-            animation: grain 20s linear infinite;
-        }
-
-        @keyframes grain {
-            0%, 100% { transform: translate(0, 0); }
-            10% { transform: translate(-5%, -10%); }
-            20% { transform: translate(-15%, 5%); }
-            30% { transform: translate(7%, -25%); }
-            40% { transform: translate(-5%, 25%); }
-            50% { transform: translate(-15%, 10%); }
-            60% { transform: translate(15%, 0%); }
-            70% { transform: translate(0%, 15%); }
-            80% { transform: translate(3%, 35%); }
-            90% { transform: translate(-10%, 10%); }
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-            animation: fadeInUp 1s ease-out;
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-        }
-
-        .hero h1 img {
-            height: 3rem;
-            width: auto;
-            object-fit: contain;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-            animation: fadeInUp 1s ease-out 0.2s both;
-            position: relative;
-            z-index: 2;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .back-btn {
-            display: inline-block;
-            padding: 12px 24px;
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(10px);
-            animation: fadeInUp 1s ease-out 0.4s both;
-            position: relative;
-            z-index: 2;
-        }
-
-        .back-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            border-color: rgba(255, 255, 255, 0.5);
-            transform: translateY(-3px);
-        }
-
-        /* Content Section */
-        .content {
-            padding: 80px 0;
-            background: white;
-            position: relative;
-        }
-
-        .content::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #e9ecef, transparent);
-        }
-
-        .privacy-content {
-            max-width: 800px;
-            margin: 0 auto;
-            background: linear-gradient(135deg, #f8f9fa, #ffffff);
-            padding: 3rem;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e9ecef;
-        }
-
-        .privacy-content h2 {
-            color: #667eea;
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .privacy-content h3 {
-            color: #333;
-            font-size: 1.4rem;
-            margin: 2rem 0 1rem 0;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .privacy-content p {
-            color: #666;
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-        }
-
-        .privacy-content ul {
-            color: #666;
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-            padding-left: 2rem;
-        }
-
-        .privacy-content li {
-            margin-bottom: 0.5rem;
-        }
-
-        .highlight-box {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 2rem;
-            border-radius: 15px;
-            margin: 2rem 0;
-            text-align: center;
-        }
-
-        .highlight-box h3 {
-            color: white;
-            margin-bottom: 1rem;
-        }
-
-        .highlight-box p {
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 0;
-        }
-
-        .contact-info {
-            background: #f8f9fa;
-            padding: 2rem;
-            border-radius: 15px;
-            border-left: 4px solid #667eea;
-            margin-top: 2rem;
-        }
-
-        .contact-info h3 {
-            color: #667eea;
-            margin-bottom: 1rem;
-        }
-
-        .contact-info p {
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-info a {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
-
-        /* Footer */
-        .footer {
-            background: #333;
-            color: white;
-            padding: 3rem 0;
-            text-align: center;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .social-links a {
-            color: white;
-            font-size: 1.5rem;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .social-links a:hover {
-            color: #667eea;
-        }
-
-        .footer p {
-            opacity: 0.8;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .privacy-content {
-                padding: 2rem;
-                margin: 0 1rem;
-            }
-
-            .privacy-content h2 {
-                font-size: 1.5rem;
-            }
-
-            .privacy-content h3 {
-                font-size: 1.2rem;
-            }
-        }
-    </style>
+    <link rel="icon" href="logo.png">
+    <!-- Apply the saved or OS theme before first paint -->
+    <script>
+        try {
+            var t = localStorage.getItem('mpb-theme');
+            if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="site.css">
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <nav class="nav container">
-            <a href="index.html" class="logo">
-                <img src="logo.png" alt="My Pet Buddy Logo">
-                My Pet Buddy
-            </a>
-            <ul class="nav-links">
-                <li><a href="index.html#features">Features</a></li>
-                <li><a href="index.html#pets">Pets</a></li>
-                <li><a href="index.html#install">Install</a></li>
-                <li><a href="https://github.com/nycanshu/my-pet-buddy" target="_blank">GitHub</a></li>
-            </ul>
-        </nav>
+    <header class="nav">
+        <div class="container">
+            <a class="brand" href="./"><img src="logo.png" alt="">My Pet Buddy</a>
+            <nav class="nav-links" aria-label="Main">
+                <a href="./" class="hide-sm">Home</a>
+                <a href="changelog.html">Changelog</a>
+                <a href="privacy-policy.html" aria-current="page">Privacy</a>
+                <a href="https://github.com/nycanshu/my-pet-buddy" target="_blank" rel="noopener" class="hide-sm">GitHub</a>
+                <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+            </nav>
+        </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <h1>
-                <img src="logo.png" alt="My Pet Buddy Logo">
-                Privacy Policy
-            </h1>
-            <p>Your privacy and data protection are our top priorities</p>
-            <a href="index.html" class="back-btn">
-                <i class="fas fa-arrow-left"></i> Back to Home
-            </a>
+    <main>
+        <div class="container doc">
+            <nav class="toc" aria-label="On this page">
+                <a href="#collect">What we don't collect</a>
+                <a href="#stored">What is stored</a>
+                <a href="#permissions">Extension permissions</a>
+                <a href="#desktop">Desktop app</a>
+                <a href="#website">This website</a>
+                <a href="#sharing">Third parties</a>
+                <a href="#children">Children</a>
+                <a href="#security">Security</a>
+                <a href="#changes">Changes</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <article>
+                <header class="doc-head">
+                    <h1>Privacy Policy</h1>
+                    <p class="updated">Last updated: December 18, 2026</p>
+                    <p class="summary"><b>In short:</b> My Pet Buddy collects no personal data. Your pet settings stay in your browser or on your computer, we never receive them, and nothing is sold or shared.</p>
+                </header>
+                <p>This policy explains what My Pet Buddy ("we", "our", "us") stores and why. It covers the browser extension for Chrome and Edge, the desktop app for Mac and Windows, and this website.</p>
+
+                <h2 id="collect">What we don't collect</h2>
+                <p>My Pet Buddy does not collect, store or send us any personal information. The pet runs entirely on your device. We do not collect:</p>
+                <ul>
+                    <li>Personal details such as your name, email or address</li>
+                    <li>Your browsing history or the content of the pages you visit</li>
+                    <li>Device identifiers, location or IP addresses</li>
+                    <li>Usage analytics or behavioural data</li>
+                </ul>
+
+                <h2 id="stored">What is stored, and where</h2>
+                <p>To remember your choices, the extension saves a few settings in your browser's extension storage (<code>chrome.storage.sync</code>):</p>
+                <ul>
+                    <li>Whether your pet is on, and which pet you picked</li>
+                    <li>Its height (bottom, middle or top) and motion mode (parade, left or right)</li>
+                    <li>Light or dark theme for its message bubble</li>
+                </ul>
+                <p>If you have Chrome or Edge sync turned on, your browser keeps these settings in step across your own devices through your browser account. That is your browser's own sync; we never receive this data. You can clear it at any time by removing the extension.</p>
+                <p>Motivational messages and click-to-pet hearts are built into the extension and need no network access.</p>
+
+                <h2 id="permissions">Extension permissions</h2>
+                <ul>
+                    <li><b>Storage</b> saves the settings listed above.</li>
+                    <li><b>Access to the websites you visit</b> is needed to draw your pet at the bottom of the page. The extension only adds the pet; it does not read, record or send anything on the page.</li>
+                </ul>
+
+                <h2 id="desktop">Desktop app (Mac and Windows)</h2>
+                <ul>
+                    <li>Your settings (pet, position, motion mode, theme, launch at login) are saved in a file on your computer and never leave it.</li>
+                    <li>To deliver updates, the app checks GitHub Releases for a newer version. That request goes to GitHub and contains no personal data from us; GitHub handles it under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">its own privacy statement</a>.</li>
+                </ul>
+
+                <h2 id="website">This website</h2>
+                <p>This website (nycanshu.github.io/my-pet-buddy) uses Google Analytics to count visits and see which pages are read. Google Analytics uses cookies and receives standard browser information such as your approximate location and device type. This applies only to the website, never to the extension or the desktop app. You can opt out with your browser's privacy settings or the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>. The site also remembers your light or dark choice in your browser's local storage.</p>
+
+                <h2 id="sharing">Third parties and data sharing</h2>
+                <p>The extension and desktop app do not use analytics, advertising or tracking services. We do not sell, share or transfer any information to anyone, including advertisers, social networks or data brokers.</p>
+
+                <h2 id="children">Children's privacy</h2>
+                <p>My Pet Buddy is suitable for all ages. Because the extension and desktop app collect no personal information from anyone, including children under 13, there is nothing to collect from children either.</p>
+
+                <h2 id="security">Security</h2>
+                <p>The extension runs inside your browser's sandbox and the desktop app runs on your own computer. Neither sends your settings anywhere. The source code is public on <a href="https://github.com/nycanshu/my-pet-buddy" target="_blank" rel="noopener">GitHub</a>, so anyone can check what it does.</p>
+
+                <h2 id="changes">Changes to this policy</h2>
+                <p>If this policy changes, we update the date at the top of this page and, for significant changes, mention it in the <a href="changelog.html">changelog</a> and the store listing.</p>
+
+                <h2 id="contact">Contact</h2>
+                <p>Questions about privacy or My Pet Buddy:</p>
+                <ul>
+                    <li>Email: <a href="mailto:hkg43700@gmail.com">hkg43700@gmail.com</a></li>
+                    <li>GitHub: <a href="https://github.com/nycanshu/my-pet-buddy/issues" target="_blank" rel="noopener">open an issue</a></li>
+                    <li>Chrome Web Store: <a href="https://chromewebstore.google.com/detail/my-pet-buddy-virtual-pet/fpgcioopagdmanbgjikghomglhmjfnne" target="_blank" rel="noopener">extension page</a></li>
+                </ul>
+                <p>We usually reply within 48 hours.</p>
+            </article>
         </div>
-    </section>
+    </main>
 
-    <!-- Content Section -->
-    <section class="content">
-        <div class="container">
-            <div class="privacy-content">
-                <h2><i class="fas fa-shield-alt"></i> Privacy Policy</h2>
-                <p><strong>Last updated:</strong> October 10, 2025</p>
-                
-                <p>At My Pet Buddy ("we," "our," or "us"), we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, and protect your information when you use our browser extension available on the Chrome Web Store.</p>
-
-                <div class="highlight-box">
-                    <h3><i class="fas fa-heart"></i> Our Privacy-First Commitment</h3>
-                    <p>We believe in transparency and simplicity. My Pet Buddy is designed with privacy as a core principle - we do not collect, store, or transmit any personal information about you. Your browsing experience remains completely private and secure.</p>
-                </div>
-
-                <h3><i class="fas fa-database"></i> Information We Do Not Collect</h3>
-                <p><strong>My Pet Buddy does not collect, store, or transmit any personal information.</strong> The extension is designed to work entirely locally on your device without sending any data to external servers. We do not collect:</p>
-                <ul>
-                    <li>Personal identification information (name, email, address)</li>
-                    <li>Browsing history or website data</li>
-                    <li>Device information or unique identifiers</li>
-                    <li>Location data or IP addresses</li>
-                    <li>Usage analytics or behavioral data</li>
-                </ul>
-
-                <h3><i class="fas fa-hdd"></i> Local Data Storage</h3>
-                <p>The extension uses your browser's local storage exclusively to remember your preferences, including:</p>
-                <ul>
-                    <li>Your selected pet companion and pet type</li>
-                    <li>Pet position on screen (top, middle, or bottom)</li>
-                    <li>Extension enable/disable status</li>
-                    <li>User interface preferences and settings</li>
-                </ul>
-                <p><strong>Important:</strong> This data remains exclusively on your device and is never transmitted to us, Google, or any third parties. You can clear this data at any time through your browser's extension settings.</p>
-
-                <h3><i class="fas fa-eye-slash"></i> No Tracking, Analytics, or Monitoring</h3>
-                <p>We do not use any tracking technologies, analytics tools, or data collection services. Specifically, we do not:</p>
-                <ul>
-                    <li>Track your browsing activity or websites visited</li>
-                    <li>Monitor your interactions with web pages</li>
-                    <li>Collect performance metrics or usage statistics</li>
-                    <li>Use cookies or similar tracking technologies</li>
-                    <li>Integrate with third-party analytics services</li>
-                </ul>
-                <p>Your browsing experience remains completely private and unmonitored.</p>
-
-                <h3><i class="fas fa-lock"></i> Chrome Extension Permissions</h3>
-                <p>My Pet Buddy requires minimal permissions to function properly. Here's what each permission is used for:</p>
-                <ul>
-                    <li><strong>Storage:</strong> To save your pet preferences and settings locally on your device</li>
-                    <li><strong>ActiveTab:</strong> To inject pet animations only on the currently active webpage</li>
-                    <li><strong>Content Scripts:</strong> To display your pet companion on websites you visit</li>
-                </ul>
-                <p><strong>Privacy Note:</strong> These permissions are used solely for the extension's core functionality and do not involve any data collection, transmission, or storage beyond your local device.</p>
-
-                <h3><i class="fas fa-users"></i> Third-Party Services and Data Sharing</h3>
-                <p>My Pet Buddy does not integrate with any third-party services, analytics platforms, or data collection tools. We do not share, sell, or transfer your information to any third parties, including:</p>
-                <ul>
-                    <li>Google (except for the Chrome Web Store listing)</li>
-                    <li>Analytics or advertising companies</li>
-                    <li>Social media platforms</li>
-                    <li>Data brokers or marketing firms</li>
-                    <li>Any other external services</li>
-                </ul>
-                <p>The extension operates completely independently without external dependencies or data sharing.</p>
-
-                <h3><i class="fas fa-child"></i> Children's Privacy (COPPA Compliance)</h3>
-                <p>My Pet Buddy is safe for users of all ages, including children under 13. Since we do not collect any personal information from any users, we are fully compliant with the Children's Online Privacy Protection Act (COPPA). There are no special considerations for children's privacy beyond our standard no-data-collection policy.</p>
-
-                <h3><i class="fas fa-sync-alt"></i> Changes to This Privacy Policy</h3>
-                <p>We may update this Privacy Policy from time to time to reflect changes in our practices or for other operational, legal, or regulatory reasons. When we make changes, we will:</p>
-                <ul>
-                    <li>Update the "Last updated" date at the top of this policy</li>
-                    <li>Post the updated policy on this page</li>
-                    <li>Notify users through the Chrome Web Store if significant changes are made</li>
-                </ul>
-                <p>We encourage you to review this policy periodically to stay informed about how we protect your privacy.</p>
-
-                <h3><i class="fas fa-shield-alt"></i> Data Security</h3>
-                <p>While we do not collect or store any personal data, we maintain high security standards for our extension code and development practices. The extension operates entirely within your browser's secure environment and does not transmit any data over the internet.</p>
-
-                <div class="highlight-box">
-                    <h3><i class="fas fa-check-circle"></i> Privacy Summary</h3>
-                    <p>My Pet Buddy is a privacy-first extension that brings joy to your browsing experience without compromising your personal information. Your data stays on your device, and we never collect, store, or share anything about you. This extension is designed with privacy as a core principle, ensuring your browsing experience remains completely private and secure.</p>
-                </div>
-
-                <div class="contact-info">
-                    <h3><i class="fas fa-envelope"></i> Contact Information</h3>
-                    <p>If you have any questions about this Privacy Policy, our privacy practices, or the My Pet Buddy extension, please contact us through any of the following channels:</p>
-                    <p><strong>Email:</strong> <a href="mailto:hkg43700@gmail.com">hkg43700@gmail.com</a></p>
-                    <p><strong>Chrome Web Store:</strong> <a href="https://chromewebstore.google.com/detail/my-pet-buddy-virtual-pet/fpgcioopagdmanbgjikghomglhmjfnne" target="_blank">Extension Page</a></p>
-                    <p><strong>GitHub Repository:</strong> <a href="https://github.com/nycanshu/my-pet-buddy" target="_blank">https://github.com/nycanshu/my-pet-buddy</a></p>
-                    <p><strong>Project Website:</strong> <a href="https://nycanshu.github.io/my-pet-buddy" target="_blank">https://nycanshu.github.io/my-pet-buddy</a></p>
-                    <p><strong>Response Time:</strong> We typically respond to privacy-related inquiries within 48 hours.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <div class="social-links">
-                <a href="https://github.com/nycanshu" target="_blank" title="GitHub Profile">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://github.com/nycanshu/my-pet-buddy" target="_blank" title="Repository">
-                    <i class="fas fa-code-branch"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/okay-anshu/" target="_blank" title="LinkedIn Profile">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="mailto:hkg43700@gmail.com" title="Email">
-                    <i class="fas fa-envelope"></i>
-                </a>
-            </div>
-            <p>&copy; 2025 My Pet Buddy. Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i> by <a href="https://github.com/nycanshu" target="_blank" style="color: #667eea; text-decoration: none; font-weight: 600;">nycanshu</a></p>
+            <span>&copy; 2026 My Pet Buddy &middot; made by <a href="https://github.com/nycanshu" target="_blank" rel="noopener">nycanshu</a></span>
+            <nav aria-label="Footer">
+                <a href="./">Home</a>
+                <a href="changelog.html">Changelog</a>
+                <a href="https://github.com/nycanshu/my-pet-buddy/issues" target="_blank" rel="noopener">Support</a>
+                <a href="https://github.com/nycanshu/my-pet-buddy" target="_blank" rel="noopener">GitHub</a>
+            </nav>
         </div>
     </footer>
 
-    <script>
-        // Enhanced scroll effects
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('.header');
-            if (window.scrollY > 100) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
+    <script src="site.js"></script>
 </body>
 </html>
