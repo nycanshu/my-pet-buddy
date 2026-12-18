@@ -9,8 +9,13 @@ class PetWalker {
     this.state = 'paused';            // 'walking' | 'paused'
     this.x = 0;
     this.dir = 1;
-    this.speedPerSec = 80;            // px per SECOND — frame-rate independent (60Hz == 120Hz)
-    this.size = 90;
+    this.speedPerSec = 80;            // px per SECOND for a pet without a walk animation
+    this.width = 90;                  // set from the sprite by _fit(); bounds use it
+    this.petId = null;
+    this.animated = false;            // the pet ships <id>-walk.png
+    this._walkProbes = new Map();
+    this._poseToken = 0;
+    this.petEl.addEventListener('load', () => this._fit());
     this.theme = opts.theme || 'light';
     this.motivationEnabled = opts.motivationEnabled !== false;
     this.position = opts.position || 'bottom';     // bottom | middle | top
@@ -27,7 +32,50 @@ class PetWalker {
 
   setPet(species, variant) {
     this.petEl.style.background = 'transparent';
-    this.petEl.src = `${this.assetBase}/${species}-${variant}.png`;
+    this.petId = `${species}-${variant}`;
+    this._applyPose();
+  }
+
+  // The presence of <id>-walk.png marks a pet as animated, as in the extension.
+  _hasWalk(petId) {
+    if (!this._walkProbes.has(petId)) {
+      this._walkProbes.set(petId, new Promise((resolve) => {
+        const probe = new Image();
+        probe.onload = () => resolve(true);
+        probe.onerror = () => resolve(false);
+        probe.src = `${this.assetBase}/${petId}-walk.png`;
+      }));
+    }
+    return this._walkProbes.get(petId);
+  }
+
+  // Stay pose for left/right, walk animation while parading. Paints the stay
+  // pose at once so there's never an empty frame, then upgrades. The token
+  // drops a probe that resolves after the pet or mode has changed again.
+  _applyPose() {
+    if (!this.petId) return;
+    const token = ++this._poseToken;
+    const petId = this.petId;
+    const stay = window.poseSrc(this.assetBase, petId, 'left', false);
+    // Reassigning the same src would restart the APNG, so only set it on change.
+    if (this.petEl.src !== new URL(stay, location.href).href) this.petEl.src = stay;
+    this._hasWalk(petId).then((hasWalk) => {
+      if (token !== this._poseToken) return;
+      this.animated = hasWalk;
+      const src = window.poseSrc(this.assetBase, petId, this.motionMode, hasWalk);
+      if (this.petEl.src !== new URL(src, location.href).href) this.petEl.src = src;
+    });
+  }
+
+  // Sizes the pet to its sprite so the image fills it exactly: the bottom edge
+  // is the ground line and the width is what the walk bounces between.
+  _fit() {
+    const s = window.fitSprite(this.petEl.naturalWidth, this.petEl.naturalHeight);
+    if (!s) return;
+    this.width = s.width;
+    this.petEl.style.width = `${s.width}px`;
+    this.petEl.style.height = `${s.height}px`;
+    if (this.motionMode !== 'parade') this._applyMotion();   // re-anchor at the edge
   }
 
   setTheme(theme) { this.theme = theme; }
@@ -39,7 +87,7 @@ class PetWalker {
   }
 
   setPosition(pos) { this.position = pos; this._applyVertical(); }
-  setMotion(mode) { this.motionMode = mode; this._applyMotion(); }
+  setMotion(mode) { this.motionMode = mode; this._applyPose(); this._applyMotion(); }
 
   // Called when the pet becomes enabled.
   start() {
@@ -93,7 +141,7 @@ class PetWalker {
     }
     this._stopWalk();
     const INSET = 25; // matches the extension's 25px edge inset for left/right
-    const max = Math.max(0, window.innerWidth - this.size);
+    const max = Math.max(0, window.innerWidth - this.width);
     this.x = this.motionMode === 'right' ? Math.max(0, max - INSET) : Math.min(max, INSET);
     this.dir = this.motionMode === 'right' ? -1 : 1;
     this._render();
@@ -123,8 +171,15 @@ class PetWalker {
     const dt = Math.min(0.05, (t - this._lastTime) / 1000);
     this._lastTime = t;
 
-    const max = Math.max(0, window.innerWidth - this.size);
-    const stepPx = this.speedPerSec * dt;
+    const max = Math.max(0, window.innerWidth - this.width);
+    // An animated pet walks at its gait's own pace (shared table in the root
+    // pets.js) so its feet stay planted; a single-image pet keeps speedPerSec.
+    // pets.js declares `const PetManager`: a global binding shared by classic
+    // scripts, but NOT a window property — so reference it by name.
+    const perSec = this.animated && typeof PetManager !== 'undefined'
+      ? PetManager.getPace(this.petId) * this.width
+      : this.speedPerSec;
+    const stepPx = perSec * dt;
     const step = window.nextStep({ x: this.x, dir: this.dir, min: 0, max, speed: stepPx });
     this.x = step.x;
     this.dir = step.dir;

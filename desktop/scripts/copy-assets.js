@@ -25,3 +25,4 @@ fs.mkdirSync(outDir, { recursive: true });
 copyDir('pets');
 copyDir('icons');
 copyFile('logo.png');
+copyFile('pets.js');   // gait pace table, shared with the extension
