@@ -8,7 +8,7 @@
     "copy-assets": "node scripts/copy-assets.js",
     "prestart": "node scripts/copy-assets.js",
     "start": "electron .",
-    "test": "node --test 'test/*.test.js'",
+    "test": "node --test",
     "dist": "npm run copy-assets && electron-builder",
     "dist:mac": "npm run copy-assets && electron-builder --mac --publish always",
     "dist:win": "npm run copy-assets && electron-builder --win --publish always",
