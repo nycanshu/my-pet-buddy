@@ -1,6 +1,6 @@
 {
   "name": "my-pet-buddy-desktop",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "My Pet Buddy — desktop pet that walks over all your apps.",
   "main": "main.js",
   "type": "commonjs",
@@ -8,7 +8,7 @@
     "copy-assets": "node scripts/copy-assets.js",
     "prestart": "node scripts/copy-assets.js",
     "start": "electron .",
-    "test": "node --test 'test/*.test.js'",
+    "test": "node --test",
     "dist": "npm run copy-assets && electron-builder",
     "dist:mac": "npm run copy-assets && electron-builder --mac --publish always",
     "dist:win": "npm run copy-assets && electron-builder --win --publish always",
@@ -31,7 +31,10 @@
   "build": {
     "appId": "com.mypetbuddy.desktop",
     "productName": "My Pet Buddy",
-    "directories": { "output": "release", "buildResources": "build" },
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
     "files": [
       "main.js",
       "preload.js",
@@ -44,7 +47,14 @@
       "!**/*.test.js"
     ],
     "mac": {
-      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
       "category": "public.app-category.entertainment",
       "icon": "build/icon.png",
       "artifactName": "MyPetBuddy-${version}-${arch}.dmg",
@@ -53,7 +63,14 @@
       }
     },
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "build/icon.png"
     },
     "nsis": {
@@ -71,7 +88,11 @@
       "artifactName": "MyPetBuddy-Setup-${version}.exe"
     },
     "publish": [
-      { "provider": "github", "owner": "nycanshu", "repo": "my-pet-buddy" }
+      {
+        "provider": "github",
+        "owner": "nycanshu",
+        "repo": "my-pet-buddy"
+      }
     ]
   }
 }

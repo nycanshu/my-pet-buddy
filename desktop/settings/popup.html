@@ -257,6 +257,38 @@
             color: white;
         }
 
+        /* Update card: shown under the header when a new version is out (see update-card.js). */
+        .my-pet-update {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: #f3f9ff;
+            border: 1px solid #bbdefb;
+            border-radius: 8px;
+            padding: 14px 15px;
+            margin: 15px 20px 0 20px;
+            width: calc(100% - 40px);
+            box-sizing: border-box;
+        }
+        .my-pet-update[hidden] { display: none; }
+        .my-pet-update img { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; }
+        .my-pet-update h4 { margin: 0 0 2px; font-size: 14px; color: #2c3e50; }
+        .my-pet-update p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.4; color: #6c757d; }
+        .my-pet-update-actions { display: flex; gap: 8px; align-items: center; }
+        .my-pet-update-go {
+            border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer;
+            background: #007bff; color: #fff; font: inherit; font-size: 12.5px; font-weight: 600;
+        }
+        .my-pet-update-go:hover { background: #0069d9; }
+        .my-pet-update-later {
+            border: 0; background: none; cursor: pointer; padding: 7px 4px;
+            color: #6c757d; font: inherit; font-size: 12.5px;
+        }
+        body.theme-dark .my-pet-update { background: #1e2a3a; border-color: #2a3a4f; }
+        body.theme-dark .my-pet-update h4 { color: #f0f0f0; }
+        body.theme-dark .my-pet-update p, body.theme-dark .my-pet-update-later { color: #9aa1ab; }
+        body.theme-dark .my-pet-update-go { background: #5aa9ff; color: #0f1620; }
+
         .my-pet-position-control {
             background: white;
             border-radius: 8px;
@@ -504,6 +536,13 @@
             border-color: #5aa9ff;
         }
 
+        /* The dark button rule above outranks .active, so restate the selected state. */
+        body.theme-dark .my-pet-position-btn.active {
+            background: #5aa9ff;
+            border-color: #5aa9ff;
+            color: #0f1620;
+        }
+
         body.theme-dark .my-pet-cat-item {
             background: #2a2e36;
         }
@@ -548,6 +587,18 @@
         </div>
         <div class="my-pet-toggle" id="my-pet-toggle">
             <div class="my-pet-toggle-slider"></div>
+        </div>
+    </div>
+
+    <div class="my-pet-update" id="my-pet-update" hidden>
+        <img id="my-pet-update-pet" alt="">
+        <div>
+            <h4 id="my-pet-update-title"></h4>
+            <p id="my-pet-update-text"></p>
+            <div class="my-pet-update-actions">
+                <button type="button" class="my-pet-update-go" id="my-pet-update-go"></button>
+                <button type="button" class="my-pet-update-later" id="my-pet-update-later">Later</button>
+            </div>
         </div>
     </div>
 
@@ -645,5 +696,6 @@
     };
   </script>
     <script src="popup.js"></script>
+    <script src="update-card.js"></script>
 </body>
 </html>

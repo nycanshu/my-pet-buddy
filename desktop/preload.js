@@ -15,4 +15,10 @@ contextBridge.exposeInMainWorld('petBuddy', {
     openSettings: () => ipcRenderer.send('ui:openSettings'),
     togglePet: () => ipcRenderer.send('ui:togglePet'),
   },
+  update: {
+    getNotice: () => ipcRenderer.invoke('update:getNotice'),
+    act: (action) => ipcRenderer.send('update:act', action),
+    dismiss: (version) => ipcRenderer.send('update:dismiss', version),
+    onChange: (cb) => ipcRenderer.on('update:changed', (_e, notice) => cb(notice)),
+  },
 });

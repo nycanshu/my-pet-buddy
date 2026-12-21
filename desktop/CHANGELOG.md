@@ -12,13 +12,22 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+_Nothing yet — changes for the next release go here._
+
+## [1.1.0] - 2026-12-19
+
 ### Added
 - **Animated pets.** Every pet now has its own animation: it walks, waddles, hops, flies or glides while parading, and idles (blinks, ear flicks, tail swishes) when it sits at the left or right edge.
+- **Update notice.** When a new version is out, the popover shows a card and the tray menu gets an item: **Download** on macOS (opens the release page), **Restart to update** on Windows once it has downloaded. "Later" hides the card until the next version.
 
 ### Changed
 - Pets keep their own shape instead of being squeezed into a square, so wide pets (a lying rabbit, a flying bird) are no longer tiny and every pet stands on the ground line.
 - Each pet walks at its gait's own pace, so its feet stay planted instead of sliding.
 - The pet art and gait table now come straight from the browser extension, so the two apps can't drift apart.
+- macOS no longer tries to download updates it can't install (the app is unsigned); it points you to the release page instead.
+
+### Fixed
+- Dark mode now highlights the selected Pet Position and Motion Mode buttons.
 
 ## [1.0.5] - 2026-07-23
 

@@ -7,7 +7,8 @@ const DEFAULTS = Object.freeze({
   launchOnLogin: false,   // default OFF
   motivationEnabled: true,// speech bubbles on/off
   position: 'bottom',     // bottom | middle | top  (vertical placement on screen)
-  motionMode: 'parade'    // parade (walks across) | left (sits at left) | right (sits at right)
+  motionMode: 'parade',   // parade (walks across) | left (sits at left) | right (sits at right)
+  dismissedUpdateVersion: null // update the user said "Later" to; its card stays hidden
 });
 
 module.exports = { DEFAULTS };

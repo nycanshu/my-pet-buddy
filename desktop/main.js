@@ -8,6 +8,7 @@ const { IpcRouter } = require('./src/ipc/IpcRouter');
 const { TrayController } = require('./src/tray/TrayController');
 const { LaunchAgent } = require('./src/system/LaunchAgent');
 const { UpdaterService } = require('./src/update/UpdaterService');
+const { noticeFor } = require('./src/update/updateNotice');
 
 class AppController {
   constructor() {
@@ -51,13 +52,18 @@ class AppController {
         if (key === 'launchOnLogin') {
           this.launchAgent.set(value);
         }
+        // 4) "Later" on the update card hides it
+        if (key === 'dismissedUpdateVersion') this._sendUpdateNotice();
       });
+      this.updater.on('change', () => this._sendUpdateNotice());
 
       const router = new IpcRouter({
         store: this.store,
         overlayManager: this.overlay,
         onOpenSettings: () => this.settingsWindow.toggle(),
         onTogglePet: () => this._togglePet(),
+        getUpdateNotice: () => this._updateNotice(),
+        onUpdateAction: (action) => this.updater.act(action),
       });
       router.register();
 
@@ -67,6 +73,8 @@ class AppController {
         onOpenPanel: (bounds) => this.settingsWindow.toggle(bounds),
         onToggleLaunch: (checked) => this.store.set('launchOnLogin', checked),
         onQuit: () => app.quit(),
+        getUpdateNotice: () => this._updateNotice(),
+        onUpdateAction: (action) => this.updater.act(action),
       });
       this.tray.build();
 
@@ -78,6 +86,20 @@ class AppController {
     });
 
     app.on('window-all-closed', () => {}); // tray-resident; never auto-quit
+  }
+
+  // What the popover card and tray item should say about an update (or null).
+  _updateNotice() {
+    return noticeFor({
+      platform: process.platform,
+      ...this.updater.getState(),
+      dismissedVersion: this.store.get('dismissedUpdateVersion'),
+    });
+  }
+
+  _sendUpdateNotice() {
+    const win = this.settingsWindow.win;
+    if (win && !win.isDestroyed()) win.webContents.send('update:changed', this._updateNotice());
   }
 
   _togglePet() {

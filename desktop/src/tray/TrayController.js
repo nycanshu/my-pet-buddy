@@ -7,12 +7,14 @@ const path = require('path');
 // The icon itself is the currently selected pet, so it reads well on light and
 // dark menu bars and reflects the user's choice.
 class TrayController {
-  constructor({ store, onToggle, onOpenPanel, onToggleLaunch, onQuit }) {
+  constructor({ store, onToggle, onOpenPanel, onToggleLaunch, onQuit, getUpdateNotice = () => null, onUpdateAction = () => {} }) {
     this.store = store;
     this.onToggle = onToggle;
     this.onOpenPanel = onOpenPanel;
     this.onToggleLaunch = onToggleLaunch;
     this.onQuit = onQuit;
+    this.getUpdateNotice = getUpdateNotice;
+    this.onUpdateAction = onUpdateAction;
     this.tray = null;
   }
 
@@ -43,8 +45,19 @@ class TrayController {
   }
 
   _contextMenu() {
+    return Menu.buildFromTemplate(this._menuTemplate());
+  }
+
+  // Plain template (testable without Electron's Menu). An available update
+  // goes first; it stays even after "Later" hides the popover card.
+  _menuTemplate() {
     const enabled = this.store.get('enabled');
-    return Menu.buildFromTemplate([
+    const notice = this.getUpdateNotice();
+    const update = notice
+      ? [{ label: notice.menuLabel, click: () => this.onUpdateAction(notice.action) }, { type: 'separator' }]
+      : [];
+    return [
+      ...update,
       { label: enabled ? 'Hide Pet' : 'Show Pet', click: () => this.onToggle() },
       { label: 'Settings…', click: () => this.onOpenPanel(this.tray.getBounds()) },
       { type: 'separator' },
@@ -56,7 +69,7 @@ class TrayController {
       },
       { type: 'separator' },
       { label: 'Quit My Pet Buddy', click: () => this.onQuit() },
-    ]);
+    ];
   }
 }
 
