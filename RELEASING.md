@@ -61,9 +61,20 @@ From the `desktop/` folder:
    git tag v1.0.5
    git push && git push --tags
    ```
-6. **CI does the rest**: builds the universal `.dmg` + Windows `.exe`, creates the
-   GitHub Release `v1.0.5`, and attaches the installers. Auto-update goes live.
-7. **Verify**: the Release page has both installers; download + smoke-test one.
+6. **CI builds it**: the universal `.dmg` + Windows `.exe`, attached to a **draft**
+   GitHub Release (electron-builder's default). Nothing is visible yet: the update
+   check, the website's download buttons and Homebrew all follow the *published*
+   latest release.
+7. **Verify the draft**: both installers + `latest.yml` / `latest-mac.yml` attached and
+   saying the new version; download the `.dmg` and smoke-test it.
+8. **Publish** with notes (title + what changed + first-launch note for unsigned builds):
+   ```bash
+   gh release edit v1.0.6 --draft=false --latest --title "My Pet Buddy 1.0.6" --notes-file notes.md
+   ```
+   Windows apps now download it and install on quit; macOS apps (1.1.0+) show the
+   update card with a Download button.
+9. **Update Homebrew** (`nycanshu/homebrew-tap`, `Casks/my-pet-buddy.rb`): set `version`
+   and `sha256` to the published `.dmg` (`shasum -a 256 MyPetBuddy-1.0.6-universal.dmg`).
 
 **Build locally instead of via CI?**
 ```bash
@@ -133,6 +144,8 @@ then — but you don't need that overhead today.
 - [ ] `desktop/CHANGELOG.md` updated (moved from Unreleased)
 - [ ] committed on `main`
 - [ ] tag `vX.Y.Z` pushed (matches package.json)
-- [ ] CI green; Release has both `.dmg` + `.exe`
+- [ ] CI green; the **draft** Release has both `.dmg` + `.exe` and both `latest*.yml`
 - [ ] downloaded + smoke-tested one installer
+- [ ] Release **published** as Latest, with notes
+- [ ] Homebrew tap `version` + `sha256` updated
 - [ ] _(when signing exists)_ installers signed / notarized
